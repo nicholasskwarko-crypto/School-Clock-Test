@@ -154,7 +154,7 @@
       el.range.textContent = fmtClock(current.start) + " \u2013 " + fmtClock(current.end);
       target = current.end;
       if (next && next.off === 0) {
-        follow = next.start > current.end ? "Passing Time" : next.c.name;
+        follow = next.start > current.end ? "Class Change" : next.c.name;
       } else if (!next || next.off > 0) {
         follow = "End of School";
       }
@@ -163,7 +163,7 @@
       el.range.textContent = "";
       target = next ? next.start : null;
     } else if (today.length && lastEnd && now < lastEnd) {
-      el.name.textContent = "Passing Time";
+      el.name.textContent = "Class Change";
       el.range.textContent = next ? fmtClock(prevEnd || now) + " \u2013 " + fmtClock(next.start) : "";
       target = next ? next.start : null;
     } else if (today.length) {
